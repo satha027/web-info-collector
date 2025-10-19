@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Project Questionnaire</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 25px 30px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+        #client-form {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        details {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        details[open] {
+            border-color: #007bff;
+        }
+        summary {
+            font-size: 1.3em;
+            font-weight: 600;
+            padding: 15px 20px;
+            cursor: pointer;
+            list-style: none;
+            background-color: #fcfcfc;
+            border-radius: 8px 8px 0 0;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary:before {
+            content: '► ';
+            font-size: 0.8em;
+            margin-right: 8px;
+        }
+        details[open] summary:before {
+            content: '▼ ';
+        }
+        .form-content {
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+        .form-group .hint {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+        input[type="text"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* Important */
+            font-size: 1em;
+            font-family: inherit;
+        }
+        input[type="color"] {
+            width: 100%;
+            height: 45px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            font-size: 1.1em;
+            font-weight: 600;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        button[type="submit"]:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+        #status-message {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        #status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        #status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <header>
+            <h1>Website Project Questionnaire</h1>
+            <p>Please fill out this form to get started on your new website.</p>
+        </header>
+
+        <form id="client-form">
+            <details open>
+                <summary>A. Core Business & Brand Identity</summary>
+                <div class="form-content">
+                    <div class="form-group">
+                        <label for="company-name">1. Company Name</label>
+                        <input type="text" id="company-name" name="company-name" placeholder="What is your company's name?">
+                    </div>
+                    <div class="form-group">
+                        <label for="logo-link">2. Logo Link</label>
+                        <span class="hint">Please upload your logo (SVG, AI, or transparent PNG) to Google Drive, Dropbox, or a similar service and paste the shareable link here.</span>
+                        <input type="url" id="logo-link" name="logo-link" placeholder="https://drive.google.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="tagline">3. Tagline/Slogan</label>
+                        <input type="text" id="tagline" name="tagline" placeholder="e.g., Quality Engineering Solutions">
+                    </div>
+                    <div class="form-group">
+                        <label for="brand-colors">4. Brand Colors (Hex Codes)</label>
+                        <input type="text" id="brand-colors" name="brand-colors" placeholder="e.g., Primary: #0A2B4C, Secondary: #FFC107">
+                    </div>
+                    <div class="form-group">
+                        <label for="primary-color">5. Primary Brand Color</label>
+                        <input type="color" id="primary-color" name="primary-color" value="#007bff">
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>B. Goal & Target Audience</summary>
+                <div class="form-content">
+                    <div class="form-group">
+                        <label for="main-goal">1. Main Goal of the Website</label>
+                        <input type="text" id="main-goal" name="main-goal" placeholder="e.g., Generate leads, Showcase expertise, Attract new employees">
+                    </div>
+                    <div class="form-group">
+                        <label for="target-audience">2. Target Audience</label>
+                        <input type="text" id="target-audience" name="target-audience" placeholder="e.g., Project managers at construction firms, Local businesses">
+                    </div>
+                    <div class="form-group">
+                        <label for="key-action">3. Key Action for Visitors</label>
+                        <input type="text" id="key-action" name="key-action" placeholder="e.g., Call us, Fill out the contact form, View our projects">
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>C. Company Information ("About Us")</summary>
+                <div class="form-content">
+                    <div class="form-group">
+                        <label for="company-story">1. Company Story / History</label>
+                        <textarea id="company-story" name="company-story" placeholder="How did your company get started?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="mission-vision">2. Mission / Vision Statement</label>
+                        <textarea id="mission-vision" name="mission-vision" placeholder="What is the company's long-term vision?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-info">3. Key Team Members (Optional)</label>
+                        <span class="hint">List names, titles, and provide links to their photos (e.g., on Google Drive).</span>
+                        <textarea id="team-info" name="team-info" placeholder="e.g., John Doe - CEO (link-to-photo), Jane Smith - Lead Engineer (link-to-photo)"></textarea>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>D. Services Offered</summary>
+                <div class="form-content">
+                    <div class="form-group">
+                        <label for="services">1. List of Services & Descriptions</label>
+                        <span class="hint">Please list each service and write a short description for it.</span>
+                        <textarea id="services" name="services" placeholder="e.g.,&#10;Service 1: Structural Design&#10;Description: We provide...&#10;&#10;Service 2: Project Management&#10;Description: Our team manages..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="usp">2. Unique Selling Proposition (USP)</label>
+                        <span class="hint">What makes your company different from competitors?</span>
+                        <textarea id="usp" name="usp" placeholder="e.g., We use cutting-edge technology and have a 100% on-time project completion rate."></textarea>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>E. Portfolio / Past Projects</summary>
+                <div class="form-content">
+                    <span class="hint">Provide details for 2-3 of your best projects. This is the most important part!</span>
+                    <hr>
+                    <strong>Project 1</strong>
+                    <div class="form-group">
+                        <label for="project1-title">Project Title</label>
+                        <input type="text" id="project1-title" name="project1-title">
+                    </div>
+                    <div class="form-group">
+                        <label for="project1-details">Project Challenge & Solution</label>
+                        <textarea id="project1-details" name="project1-details" placeholder="What was the client's problem and how did you solve it?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project1-visuals">Project Visuals (Link)</label>
+                        <span class="hint">Please put all photos/videos for this project in a single folder (Google Drive, Dropbox) and paste the shareable link here.</span>
+                        <input type="url" id="project1-visuals" name="project1-visuals" placeholder="https://drive.google.com/...">
+                    </div>
+                    <hr>
+                    <strong>Project 2</strong>
+                    <div class="form-group">
+                        <label for="project2-title">Project Title</label>
+                        <input type="text" id="project2-title" name="project2-title">
+                    </div>
+                    <div class="form-group">
+                        <label for="project2-details">Project Challenge & Solution</label>
+                        <textarea id="project2-details" name="project2-details" placeholder="What was the client's problem and how did you solve it?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="project2-visuals">Project Visuals (Link)</label>
+                        <input type="url" id="project2-visuals" name="project2-visuals" placeholder="https://drive.google.com/...">
+                    </div>
+                </div>
+            </details>
+            
+            <details>
+                <summary>F. Testimonials (Social Proof)</summary>
+                <div class="form-content">
+                    <div class="form-group">
+                        <label for="testimonial1">Testimonial 1</label>
+                        <textarea id="testimonial1" name="testimonial1" placeholder="Quote: 'The team was fantastic...'&#10;Name: John D.&#10;Company: XYZ Corp"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="testimonial2">Testimonial 2</label>
+                        <textarea id="testimonial2" name="testimonial2" placeholder="Quote: 'They delivered...'&#10;Name: Jane S.&#10;Company: ABC Inc."></textarea>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>G. Contact & Inspiration</summary>
+                <div class="form-content">
+                    <div class="form-group">
+                        <label for="contact-info">1. Contact Details</label>
+                        <textarea id="contact-info" name="contact-info" placeholder="Address: ...&#10;Phone: ...&#10;Email: info@company.com"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="social-media">2. Social Media Links</label>
+                        <textarea id="social-media" name="social-media" placeholder="LinkedIn: ...&#10;Facebook: ..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="inspiration">3. Inspiration Websites</label>
+                        <span class="hint">List any websites you like the design of.</span>
+                        <textarea id="inspiration" name="inspiration" placeholder="https.../competitor-site&#10;https.../inspiration-site"></textarea>
+                    </div>
+                </div>
+            </details>
+
+            <div id="status-message"></div>
+            
+            <button type="submit" id="submit-button">Send Information</button>
+        </form>
+    </main>
+
+    <script>
+        // -----------------------------------------------------------------
+        // --- YOUR BOT DETAILS ARE PRE-FILLED ---
+        // -----------------------------------------------------------------
+        
+        const BOT_TOKEN = '8025656022:AAF2GR-rOgXolqqUDTO7uGEk4xsgK5mMJig';
+        const CHAT_ID = '1254025139';
+        
+        // -----------------------------------------------------------------
+        // --- (No need to edit below this line) ---
+        // -----------------------------------------------------------------
+
+        const form = document.getElementById('client-form');
+        const submitButton = document.getElementById('submit-button');
+        const statusMessage = document.getElementById('status-message');
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+            statusMessage.style.display = 'none';
+
+            // Helper function to get form value
+            const val = (id) => document.getElementById(id).value.trim() || 'N/A';
+
+            try {
+                // *** Handle optional company name for the title ***
+                const companyName = val('company-name');
+                const title = companyName !== 'N/A' ? companyName : 'Website Form Submission';
+                
+                // --- Message 1: Brand ---
+                const messageA = `
+*NEW CLIENT SUBMISSION: ${title}*
+----------------------------------------
+*A. CORE BUSINESS & BRAND*
+----------------------------------------
+*Company Name:* ${companyName}
+*Tagline:* ${val('tagline')}
+*Brand Colors (Text):* ${val('brand-colors')}
+*Primary Color (Picker):* ${val('primary-color')}
+*Logo Link:* ${val('logo-link')}
+                `;
+                await sendMessage(messageA);
+                
+                // --- Message 2: Goal ---
+                const messageB = `
+*B. GOAL & TARGET AUDIENCE*
+----------------------------------------
+*Main Goal:* ${val('main-goal')}
+*Target Audience:* ${val('target-audience')}
+*Key Action:* ${val('key-action')}
+                `;
+                await sendMessage(messageB);
+
+                // --- Message 3: About ---
+                const messageC = `
+*C. COMPANY INFORMATION ("ABOUT US")*
+----------------------------------------
+*Company Story:*
+${val('company-story')}
+
+*Mission/Vision:*
+${val('mission-vision')}
+
+*Team Info:*
+${val('team-info')}
+                `;
+                await sendMessage(messageC);
+
+                // --- Message 4: Services ---
+                const messageD = `
+*D. SERVICES OFFERED*
+----------------------------------------
+*Services List:*
+${val('services')}
+
+*Unique Selling Proposition (USP):*
+${val('usp')}
+                `;
+                await sendMessage(messageD);
+
+                // --- Message 5: Portfolio ---
+                const messageE = `
+*E. PORTFOLIO / PAST PROJECTS*
+----------------------------------------
+*Project 1 Title:* ${val('project1-title')}
+*Project 1 Details:*
+${val('project1-details')}
+*Project 1 Visuals:* ${val('project1-visuals')}
+
+*Project 2 Title:* ${val('project2-title')}
+*Project 2 Details:*
+${val('project2-details')}
+*Project 2 Visuals:* ${val('project2-visuals')}
+                `;
+                await sendMessage(messageE);
+
+                // --- Message 6: Testimonials ---
+                const messageF = `
+*F. TESTIMONIALS*
+----------------------------------------
+*Testimonial 1:*
+${val('testimonial1')}
+
+*Testimonial 2:*
+${val('testimonial2')}
+                `;
+                await sendMessage(messageF);
+
+                // --- Message 7: Contact ---
+                const messageG = `
+*G. CONTACT & INSPIRATION*
+----------------------------------------
+*Contact Details:*
+${val('contact-info')}
+
+*Social Media:*
+${val('social-media')}
+
+*Inspiration Websites:*
+${val('inspiration')}
+                `;
+                await sendMessage(messageG);
+                
+                // --- All done! ---
+                statusMessage.textContent = 'Success! All information has been sent. Thank you!';
+                statusMessage.className = 'success';
+                form.reset();
+
+            } catch (error) {
+                console.error(error);
+                statusMessage.textContent = `Error: ${error.message}. Please try again.`;
+                statusMessage.className = 'error';
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send Information';
+            }
+        });
+
+        // This function does the actual sending to Telegram
+        async function sendMessage(text) {
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: text,
+                    parse_mode: 'Markdown' // This allows us to use *bold*
+                })
+            });
+
+            const data = await response.json();
+
+            if (!data.ok) {
+                throw new Error(data.description || 'Failed to send message');
+            }
+        }
+    </script>
+</body>
+</html>
