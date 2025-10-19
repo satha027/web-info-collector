@@ -146,6 +146,15 @@
             color: #721c24;
             display: block;
         }
+        /* --- NEW STYLE FOR SAVE STATUS --- */
+        #save-status {
+            display: none;
+            color: #555;
+            font-style: italic;
+            text-align: right;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
     </style>
 </head>
 <body>
@@ -308,6 +317,8 @@
 
             <div id="status-message"></div>
             
+            <div id="save-status"></div>
+
             <button type="submit" id="submit-button">Send Information</button>
         </form>
     </main>
@@ -321,10 +332,68 @@
         const CHAT_ID = '1254025139';
         
         // -----------------------------------------------------------------
-        // --- (No need to edit below this line) ---
+        // --- NEW LOCALSTORAGE LOGIC ---
         // -----------------------------------------------------------------
 
+        const STORAGE_KEY = 'clientQuestionnaireDraft';
         const form = document.getElementById('client-form');
+        const saveStatus = document.getElementById('save-status');
+        let saveTimer;
+
+        // --- 1. FUNCTION TO SAVE DRAFT ---
+        function saveDraft() {
+            const formData = {};
+            // Get all inputs and textareas
+            form.querySelectorAll('input, textarea').forEach(input => {
+                if (input.id) { // Only save if it has an ID
+                    formData[input.id] = input.value;
+                }
+            });
+            // Save the data object as a JSON string
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+
+            // Show "Draft saved" message
+            saveStatus.textContent = 'Draft saved.';
+            saveStatus.style.display = 'block';
+            
+            // Hide the message after 2 seconds
+            clearTimeout(saveTimer); // Reset timer
+            saveTimer = setTimeout(() => {
+                saveStatus.style.display = 'none';
+            }, 2000);
+        }
+
+        // --- 2. FUNCTION TO LOAD DRAFT ---
+        function loadDraft() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                // Loop through saved data and fill form fields
+                Object.keys(formData).forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.value = formData[id];
+                    }
+                });
+                
+                // Show "Draft loaded" message
+                saveStatus.textContent = 'Draft loaded from your last session.';
+                saveStatus.style.display = 'block';
+            }
+        }
+
+        // --- 3. ATTACH LISTENERS ---
+        // Load draft when the page loads
+        loadDraft();
+        // Save draft on any user input
+        form.addEventListener('input', saveDraft);
+
+
+        // -----------------------------------------------------------------
+        // --- TELEGRAM SUBMISSION LOGIC (with one modification) ---
+        // -----------------------------------------------------------------
+
         const submitButton = document.getElementById('submit-button');
         const statusMessage = document.getElementById('status-message');
 
@@ -334,12 +403,13 @@
             submitButton.disabled = true;
             submitButton.textContent = 'Sending...';
             statusMessage.style.display = 'none';
+            saveStatus.style.display = 'none'; // Hide save status
 
             // Helper function to get form value
             const val = (id) => document.getElementById(id).value.trim() || 'N/A';
 
             try {
-                // *** Handle optional company name for the title ***
+                // Handle optional company name for the title
                 const companyName = val('company-name');
                 const title = companyName !== 'N/A' ? companyName : 'Website Form Submission';
                 
@@ -442,9 +512,13 @@ ${val('inspiration')}
                 statusMessage.className = 'success';
                 form.reset();
 
+                // --- 4. CLEAR THE SAVED DRAFT ---
+                localStorage.removeItem(STORAGE_KEY);
+                saveStatus.style.display = 'none';
+
             } catch (error) {
                 console.error(error);
-                statusMessage.textContent = `Error: ${error.message}. Please try again.`;
+                statusMessage.textContent = `Error: ${error.message}. Please try again. (Your draft is still saved).`;
                 statusMessage.className = 'error';
             } finally {
                 submitButton.disabled = false;
